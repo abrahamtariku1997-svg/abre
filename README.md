@@ -20,31 +20,36 @@ def save_data(data):
 # Chapters/Skills per subject
 chapters = {
     "freshman_math": ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4"],
-    "freshman_physics": ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6", "Chapter 7", "Chapter 8"],
+    "freshman_physics": ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4",
+                         "Chapter 5", "Chapter 6", "Chapter 7", "Chapter 8"],
     "freshman_psychology": ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6"],
     "freshman_logic": ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5"],
     "freshman_english": ["Skill 1", "Skill 2"],
-    "freshman_geo": ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6", "Chapter 7", "Chapter 8"]
+    "freshman_geo": ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4",
+                     "Chapter 5", "Chapter 6", "Chapter 7", "Chapter 8"]
 }
 
-# Flag to show first page only once per user
+# Show first page only once per user
 first_page_shown = set()
 
+# Start command
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.message.from_user.id
-    # Show first page text only once per user
     if user_id not in first_page_shown:
         first_page_shown.add(user_id)
         text = (
             "What can this bot do?\n\n"
             "Abfastbot Barattootaaf, Kitaabotaa fi Gaaffiiwwan shaakalaa kan dhiyeessudha.\n"
-            "Kitaaba barattootaa Kutaa 8ffaa, 9ffaa, 10ffaa,11ffaa, 12ffaa, fi Qormaata kutaa 8ffaa kan naannoo oromiyaa,\n"
+            "Kitaaba barattootaa Kutaa 8ffaa, 9ffaa, 10ffaa, 11ffaa, 12ffaa, fi Qormaata kutaa 8ffaa kan naannoo oromiyaa,\n"
             "Qormaata biyyooleessaa kutaa 12ffaa fi Gaaffiiwwa barattoota Haaraa university seenanii kan of keessatti qabatudha.\n\n"
-            "Qalamaan biyya haa jijjiirru"
+            "Qalamaan biyya haa jijjiirru\n\n"
+            "**Navigation Tip:**\n"
+            "Use Control + Shift + M to toggle the tab key moving focus.\n"
+            "Alternatively, press Esc then Tab to move to the next interactive element on the page."
         )
         await update.message.reply_text(text)
 
-    # Then show menu
+    # Show menu & contact
     keyboard = [
         [InlineKeyboardButton("📋 Menu", callback_data="menu")],
         [InlineKeyboardButton("📞 Contact", url="https://t.me/YourContactLink")]
@@ -97,7 +102,8 @@ async def grade_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         save_data(data_dict)
         keyboard = [[InlineKeyboardButton(ch, callback_data="chapter_back")] for ch in chapters[data]]
         keyboard.append([InlineKeyboardButton("⬅ Go Back", callback_data="freshman")])
-        await query.edit_message_text(f"{data.replace('freshman_','').capitalize()} Chapters/Skills:", reply_markup=InlineKeyboardMarkup(keyboard))
+        await query.edit_message_text(f"{data.replace('freshman_','').capitalize()} Chapters/Skills:",
+                                      reply_markup=InlineKeyboardMarkup(keyboard))
 
     elif data == "chapter_back":
         query.data = "freshman"
